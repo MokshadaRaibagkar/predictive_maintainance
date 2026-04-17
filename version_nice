@@ -1,0 +1,219 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+
+const fade = {
+  hidden: { opacity: 0, y: 50 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
+
+export default function App() {
+  const [openForm, setOpenForm] = useState(false);
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <div className="font-sans text-gray-900">
+
+      {/* HERO */}
+      <section className="h-screen flex flex-col justify-center items-center text-center px-6 bg-black text-white relative overflow-hidden">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500 blur-[120px] opacity-20"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500 blur-[140px] opacity-20"></div>
+
+        <motion.h1 variants={fade} initial="hidden" animate="show" className="text-6xl md:text-7xl font-bold">
+          Intelligent Motor Monitoring
+        </motion.h1>
+
+        <p className="text-gray-300 max-w-xl mt-6">
+          AI-powered predictive maintenance system for EVs and industrial motors.
+        </p>
+
+        <div className="flex gap-4 mt-8">
+          <button
+            onClick={() => scrollTo("solution")}
+            className="px-8 py-3 rounded-full bg-blue-600 hover:bg-blue-700 transition"
+          >
+            Explore Solution
+          </button>
+
+          <button
+            onClick={() => setOpenForm(true)}
+            className="px-8 py-3 rounded-full border border-gray-500 hover:border-white transition"
+          >
+            Contact Us
+          </button>
+        </div>
+      </section>
+
+      {/* PROBLEM */}
+      <section className="py-24 px-6 bg-gray-50 text-center">
+        <motion.h2 variants={fade} initial="hidden" whileInView="show" className="text-4xl font-bold mb-6">
+          The Problem
+        </motion.h2>
+        <p className="max-w-3xl mx-auto text-gray-600 leading-8">
+          Motor failures lead to costly downtime and inefficiency. Existing systems lack predictive intelligence.
+        </p>
+      </section>
+
+      {/* SOLUTION */}
+      <section id="solution" className="py-24 px-6 bg-white text-center">
+        <motion.h2 variants={fade} initial="hidden" whileInView="show" className="text-4xl font-bold mb-6">
+          Our Solution
+        </motion.h2>
+        <p className="max-w-3xl mx-auto text-gray-600 leading-8">
+          Multi-sensor monitoring + edge AI + machine learning enables early fault detection and predictive maintenance.
+        </p>
+      </section>
+
+      {/* TECHNOLOGY (NEW SECTION FIX) */}
+      <section id="technology" className="py-24 px-6 bg-gray-100 text-center">
+        <motion.h2 variants={fade} initial="hidden" whileInView="show" className="text-4xl font-bold mb-6">
+          Technology Stack
+        </motion.h2>
+        <p className="max-w-3xl mx-auto text-gray-600">
+          Our system integrates embedded systems (STM32), real-time data acquisition, 
+          machine learning models, and digital twin simulation to ensure accurate fault prediction.
+        </p>
+      </section>
+
+      {/* FEATURES */}
+      <section className="py-24 px-6 bg-gradient-to-br from-blue-50 to-purple-50">
+        <motion.h2 variants={fade} initial="hidden" whileInView="show" className="text-4xl text-center font-bold mb-16">
+          Core Capabilities
+        </motion.h2>
+
+        <div className="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+          {[
+            { title: "Real-Time Monitoring", desc: "Continuous motor tracking." },
+            { title: "Edge Processing", desc: "Fast local computation on STM32." },
+            { title: "Predictive Intelligence", desc: "ML-based fault detection." },
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              variants={fade}
+              initial="hidden"
+              whileInView="show"
+              className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-2 transition-all border-l-4 border-blue-500"
+            >
+              <h3 className="text-xl font-semibold mb-3 text-blue-600">{item.title}</h3>
+              <p className="text-gray-600 text-sm">{item.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* SENSORS (UPDATED - NO IMAGES) */}
+      <section className="py-24 px-6 bg-white text-center">
+        <h2 className="text-4xl font-bold mb-16">Sensor Technology</h2>
+
+        <div className="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+
+          <SensorCard
+            title="ADXL345 (Vibration Sensor)"
+            desc="Detects abnormal vibration patterns to identify early-stage mechanical faults like bearing wear or misalignment."
+          />
+
+          <SensorCard
+            title="DHT22 (Temperature Sensor)"
+            desc="Continuously monitors motor temperature to prevent overheating and thermal damage."
+          />
+
+          <SensorCard
+            title="SCT-013 (Current Sensor)"
+            desc="Non-invasive current sensing enables detection of overload conditions and electrical faults without modifying circuits."
+          />
+
+        </div>
+      </section>
+
+      {/* DIGITAL TWIN */}
+      <section className="py-24 px-6 bg-gray-900 text-white text-center">
+        <h2 className="text-4xl font-bold mb-6">Digital Twin</h2>
+        <p className="max-w-3xl mx-auto text-gray-300">
+          Real-time virtual model of motor for advanced analytics and diagnostics.
+        </p>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-black text-gray-400 px-6 py-16 border-t border-white/10">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
+
+          <div>
+            <h3 className="text-white text-xl font-semibold mb-4">PrediMotor</h3>
+            <p className="text-sm text-gray-500">
+              AI-powered predictive maintenance platform for EVs and industrial motors.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="text-white font-medium mb-4">Navigation</h4>
+            <ul className="space-y-2 text-sm">
+              <li className="hover:text-white cursor-pointer" onClick={() => scrollTo("solution")}>
+                Solution
+              </li>
+              <li className="hover:text-white cursor-pointer" onClick={() => scrollTo("technology")}>
+                Technology
+              </li>
+              <li className="hover:text-white cursor-pointer" onClick={() => setOpenForm(true)}>
+                Contact
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-white font-medium mb-4">Contact</h4>
+            <p className="text-sm">team@predimotor.com</p>
+            <button
+              onClick={() => setOpenForm(true)}
+              className="mt-4 px-5 py-2 rounded-full bg-white text-black hover:scale-105"
+            >
+              Get in touch
+            </button>
+          </div>
+
+        </div>
+
+        <div className="text-center text-xs mt-12 text-gray-600">
+          © 2026 PrediMotor
+        </div>
+      </footer>
+
+      {/* CONTACT MODAL FIXED */}
+      {openForm && (
+        <div className="fixed inset-0 z-[9999] bg-black/70 flex items-center justify-center">
+          <div className="bg-white p-8 rounded-2xl w-full max-w-md relative">
+
+            <button
+              onClick={() => setOpenForm(false)}
+              className="absolute top-3 right-3"
+            >
+              ✕
+            </button>
+
+            <h3 className="text-xl font-semibold mb-4">Contact Us</h3>
+
+            <input className="w-full mb-3 p-3 border rounded-lg" placeholder="Name" />
+            <input className="w-full mb-3 p-3 border rounded-lg" placeholder="Email" />
+            <textarea className="w-full mb-4 p-3 border rounded-lg" placeholder="Message" />
+
+            <button className="w-full bg-black text-white py-3 rounded-lg">
+              Send
+            </button>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+/* SENSOR CARD */
+function SensorCard({ title, desc }) {
+  return (
+    <div className="bg-gray-50 rounded-2xl p-6 shadow-md hover:shadow-xl transition text-left">
+      <h3 className="font-semibold text-lg mb-2 text-blue-600">{title}</h3>
+      <p className="text-gray-600 text-sm leading-6">{desc}</p>
+    </div>
+  );
+}
